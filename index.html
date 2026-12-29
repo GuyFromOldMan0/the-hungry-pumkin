@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Hungry Pumkin</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      background: #000;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #player-wrap {
+      width: min(100vw, 133.3333vh); /* 4/3 of 100vh */
+      height: min(100vh, 75vw);      /* 3/4 of 100vw */
+      aspect-ratio: 4 / 3;
+      position: relative;
+    }
+
+    #player-wrap ruffle-player {
+      width: 100% !important;
+      height: 100% !important;
+      display: block;
+    }
+
+    #splash {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #000;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <div id="player-wrap">
+    <img id="splash" src="splash.png" alt="Splash Screen" />
+  </div>
+
+  <script src="ruffle.js"></script>
+  <script>
+    window.RufflePlayer = window.RufflePlayer || {};
+    window.RufflePlayer.config = {
+      "autoplay": "on",
+      "splashScreen": false,
+      "unmuteOverlay": "hidden" // Optional: hides the "click to unmute" icon if audio is blocked
+    };
+
+    const ruffle = window.RufflePlayer.newest();
+    const player = ruffle.createPlayer();
+    const wrap = document.getElementById("player-wrap");
+    const splash = document.getElementById("splash");
+
+    wrap.appendChild(player);
+
+    setTimeout(() => {
+      player.load({
+        url: "food.swf",
+        scale: "showAll"
+      }).finally(() => {
+        splash.remove();
+      });
+    }, 1000);
+  </script>
+</body>
+</html>
